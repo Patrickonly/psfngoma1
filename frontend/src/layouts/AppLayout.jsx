@@ -515,17 +515,14 @@ export default function AppLayout() {
       {/* Content */}
       <div className="lg:pl-[264px]">
         <main className="mx-auto max-w-[1400px] px-4 pb-28 pt-[72px] sm:px-6 lg:px-8 lg:pb-20 lg:pt-[88px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={loc.pathname}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={loc.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 
