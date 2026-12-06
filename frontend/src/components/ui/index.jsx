@@ -24,7 +24,10 @@ export const Button = forwardRef(({ variant = 'primary', size = 'md', loading, i
     )}
     {...rest}
   >
-    {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}
+    {icon && <span className={cn('inline-flex items-center', loading && 'hidden')}>{icon}</span>}
+    <span className={cn('inline-flex items-center', !loading && 'hidden')} aria-hidden={!loading}>
+      <Loader2 className="h-4 w-4 animate-spin" />
+    </span>
     {children}
   </button>
 ));
