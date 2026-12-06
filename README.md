@@ -1,4 +1,4 @@
-# PSF Ngoma — Private Sector Digital Platform (Ngoma District)
+# psfngoma — PSF Ngoma: Private Sector Digital Platform (Ngoma District)
 
 The platform connects **PSF, district authorities and business owners**. It covers:
 
