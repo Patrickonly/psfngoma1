@@ -1,0 +1,8 @@
+node_modules/
+backend/uploads/
+backend/database/psf_connect_demo.sql
+dist/
+.env
+backend/uploads/rdb/
+backend/blockchain/cache/
+backend/blockchain/artifacts/

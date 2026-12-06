@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Theme tokens (RGB triplets). Light is default; .dark on <html> flips.
+   ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface: 255 255 255;
+    --ink-50: 243 246 251;  --ink-100: 228 234 243; --ink-200: 201 212 229; --ink-300: 159 177 204;
+    --ink-400: 107 130 166; --ink-500: 70 96 138;   --ink-600: 47 74 115;   --ink-700: 31 56 93;
+    --ink-800: 20 42 74;    --ink-900: 11 31 58;    --ink-950: 6 20 42;
+    --brand-50: 236 253 247; --brand-100: 209 250 236; --brand-600: 14 124 102; --brand-700: 11 107 89; --brand-800: 11 85 72;
+    --sun-50: 255 251 235;  --sun-100: 254 243 199;  --sun-600: 192 133 18;   --sun-700: 154 98 18;
+  }
+  .dark {
+    color-scheme: dark;
+    --surface: 15 27 46;
+    --ink-50: 8 17 32;      --ink-100: 28 43 67;    --ink-200: 40 58 86;    --ink-300: 72 92 124;
+    --ink-400: 125 145 176; --ink-500: 152 169 196; --ink-600: 180 193 214; --ink-700: 205 214 228;
+    --ink-800: 225 231 240; --ink-900: 241 244 249; --ink-950: 255 255 255;
+    --brand-50: 11 43 40;   --brand-100: 15 61 55;  --brand-600: 19 160 130; --brand-700: 79 217 181; --brand-800: 107 227 195;
+    --sun-50: 43 36 17;     --sun-100: 61 50 20;    --sun-600: 245 197 66;   --sun-700: 251 214 90;
+  }
+
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-ink-50 font-sans text-ink-900 antialiased transition-colors duration-300; font-feature-settings: 'ss01', 'cv11'; }
+  ::selection { @apply bg-brand-500/30; }
+}
+
+/* Pastel status tints → translucent tints in dark mode */
+@layer utilities {
+  .dark .bg-emerald-50 { background-color: rgb(16 185 129 / .14); }
+  .dark .bg-amber-50   { background-color: rgb(245 158 11 / .14); }
+  .dark .bg-rose-50    { background-color: rgb(244 63 94 / .14); }
+  .dark .bg-sky-50     { background-color: rgb(14 165 233 / .14); }
+  .dark .bg-violet-50  { background-color: rgb(139 92 246 / .16); }
+  .dark .text-emerald-700, .dark .text-emerald-800 { color: rgb(110 231 183); }
+  .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900 { color: rgb(252 211 77); }
+  .dark .text-rose-700, .dark .text-rose-800, .dark .text-rose-600 { color: rgb(253 164 175); }
+  .dark .text-sky-700, .dark .text-sky-800 { color: rgb(125 211 252); }
+  .dark .text-violet-700, .dark .text-violet-800 { color: rgb(196 181 253); }
+  .dark .border-amber-200, .dark .border-rose-200, .dark .border-brand-200 { border-color: rgb(255 255 255 / .08); }
+  .dark .shadow-soft { box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -12px rgba(0,0,0,.6); }
+  .dark .shadow-lift { box-shadow: 0 14px 44px -12px rgba(0,0,0,.7); }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+  .bg-grid {
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .text-gradient { @apply bg-gradient-to-r from-sun-300 via-sun-400 to-brand-300 bg-clip-text text-transparent; }
+}
+
+/* Responsive tables → stacked cards on phones (app-like) */
+@media (max-width: 639px) {
+  .rtable thead { display: none; }
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable tbody { border: 0; }
+  .rtable tr { padding: 14px 16px; border-bottom: 1px solid rgb(var(--ink-100)); }
+  .rtable td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0 !important; text-align: right; }
+  .rtable td > * { text-align: right; }
+  .rtable td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: 12px; font-weight: 600; color: rgb(var(--ink-400)); text-align: left; }
+  .rtable td:first-child { justify-content: flex-start; text-align: left; padding-bottom: 8px !important; }
+  .rtable td:first-child::before { display: none; }
+  .rtable td:first-child > * { text-align: left; }
+  .rtable td:last-child:not([data-label]) { justify-content: flex-end; padding-top: 8px !important; }
+}
+
+/* Native-app feel on phones */
+@media (max-width: 1023px) {
+  html, body { overscroll-behavior-y: none; }
+  button, a { -webkit-user-select: none; user-select: none; }
+}
+
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 9px; }
+
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+  main { padding: 0 !important; margin: 0 !important; }
+  body { background: #fff; }
+}

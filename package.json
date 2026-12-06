@@ -1,0 +1,21 @@
+{
+  "name": "psf-connect",
+  "private": true,
+  "version": "2.1.0",
+  "description": "PSF Ngoma — Private Sector Digital Platform. frontend/ = React 19 + Vite (JSX) · backend/ = Node.js + Express + MySQL + Polygon",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "setup": "npm run install:all",
+    "db:reset": "npm --prefix backend run db:reset",
+    "dev": "concurrently -k -n chain,api,web -c magenta,green,cyan \"npm --prefix backend run chain\" \"wait-on tcp:127.0.0.1:8545 && npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:nochain": "concurrently -k -n api,web -c green,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "test:permissions": "npm --prefix backend run test:permissions",
+    "test:guide": "npm --prefix backend run test:guide"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "wait-on": "^8.0.3"
+  }
+}
